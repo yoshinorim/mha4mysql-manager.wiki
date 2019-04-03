@@ -20,6 +20,10 @@ While [masterha_manager](masterha_manager) command monitors master and does fail
 
   New master's hostname. This parameter is optional. This parameter is useful when you want to explicitly set new master host (this means you do not want to let MHA decide the new master automatically). If new_master_host is not set, MHA determines new master based on the same rule as automated master failover (checking [candidate_master parameter](Parameters#candidate_master), etc). If new_master_host is set, MHA determines the host as a new master. If the host can not be new master (i.e. log-bin is not enabled), MHA aborts.
 
+* --new_master_port=(port_number)
+
+  Listening port of mysql instance on the new master. This parameter is optional. Use with --new_master_host option, if the target master port is not the default 3306.
+
 * --interactive=(0|1)
 
   If you want to do non-interactive failover described below, set --interactive=0. By default, it's 1 (interactive).
