@@ -56,9 +56,9 @@ MHA Manager supports multi-master configurations as long as all non-primary mast
              |                                            |
       +------+------+        --(master crash)-->   +------+------+
     S1(R)  S2(R)  Sr(R)                          S2(R)         Sr(R)
-      |                                            |
-      +                                            +
-     Sr2                                          Sr2
+                    |                                            |
+                    +                                            +
+                   Sr2                                          Sr2
 
 In some cases you may want to use three-tier replication like this. MHA can still be used for master failover. In the [configuration file](Configuration), manage the master and all second-tier slaves (in this figure, add M,S1,S2 and Sr in the MHA config file, but do not add Sr2). If the current master (M) fails, MHA automatically promotes one of the second-tier slaves(S1,S2,Sr, and you can also set priorities) to the new master, and recover the rest second-tier slaves. The third tier slave(Sr2) is not managed by MHA, but as long as Sr (Sr2's master) is alive, Sr2 can continue replication without changing anything.
 
