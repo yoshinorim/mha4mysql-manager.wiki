@@ -72,12 +72,12 @@ If Sr crashes, Sr2 can't continue replication because Sr2's master is Sr. MHA ca
     S1(host3,R)   S2(host4,R)               S3(host5,R)
 
 => After failover
-
+```
                  M2(host2,RW)
                    |
     +--------------+--------------+
   S1(host3,R)    S2(host4,R)    S3(host5,R)
-
+```
 This structure is also supported. In this case, host5 is a third-tier slave, so MHA does not manage host5(MHA does not execute CHANGE MASTER on host5 when the primary master host1 fails). When current master host1 is down, host2 will be new master, so host5 can keep replication from host2 without doing anything.
 Here are [configuration](Configuration) file example.
 
