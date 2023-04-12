@@ -1,4 +1,4 @@
-# Typical Use cases
+# Typical Use cases   
 
 ## Where to deploy Manager
 
